@@ -47,8 +47,8 @@ class NovaCallScreeningService : CallScreeningService() {
             val url = URL(localApiUrl)
             val conn = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
-                connectTimeout = 2500
-                readTimeout = 3500
+                connectTimeout = 5000
+                readTimeout = 10000
                 doOutput = true
                 setRequestProperty("Content-Type", "application/json")
                 setRequestProperty("Authorization", "Bearer $localApiKey")
@@ -64,7 +64,7 @@ class NovaCallScreeningService : CallScreeningService() {
             val body = JSONObject().apply {
                 put("model", "local")
                 put("temperature", 0.1)
-                put("max_tokens", 10)
+                put("max_tokens", 5)
                 put("messages", JSONArray().apply {
                     put(JSONObject().put("role", "system").put("content", systemPrompt))
                     put(JSONObject().put("role", "user").put("content", "Llamada entrante del número: $number"))
